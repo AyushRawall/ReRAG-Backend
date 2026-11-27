@@ -10,7 +10,6 @@ from langchain_qdrant import QdrantVectorStore
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams
-from sentence_transformers import CrossEncoder  # remove if you drop/replace the reranker
 from langchain_nvidia_ai_endpoints import NVIDIARerank
 from backend.model.model import Embed_llm
 

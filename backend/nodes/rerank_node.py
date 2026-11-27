@@ -8,11 +8,16 @@ def rerank_node(state: GraphState) -> dict:
     if not docs:
         return {"documents": []}
 
-    pairs = [(state["query"], doc.page_content) for doc in docs]
-    scores = reranker.predict(pairs)
-
-    ranked = sorted(zip(scores, docs), key=lambda x: x[0], reverse=True)
-    top_docs = [doc for _, doc in ranked[:RERANK_TOP_N]]
+    try:
+        ranked = reranker.compress_documents(
+            documents=docs,
+            query=state["query"],
+        )
+        top_docs = list(ranked)[:RERANK_TOP_N]
+    except Exception as e:
+        # If the reranker API fails, fall back to retrieval order
+        print("Rerank failed, using retrieval order:", e)
+        top_docs = docs[:RERANK_TOP_N]
 
     print("Reranked, kept top:", len(top_docs))
 
