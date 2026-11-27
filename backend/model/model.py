@@ -3,7 +3,6 @@ import requests
 from dotenv import load_dotenv
 from langchain_core.embeddings import Embeddings
 from langchain_openai import ChatOpenAI
-from langchain_huggingface import HuggingFaceEndpointEmbeddings
 from langchain_nvidia_ai_endpoints import NVIDIAEmbeddings
 load_dotenv()
 
