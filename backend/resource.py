@@ -11,7 +11,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams
 from sentence_transformers import CrossEncoder  # remove if you drop/replace the reranker
-
+from langchain_nvidia_ai_endpoints import NVIDIARerank
 from backend.model.model import Embed_llm
 
 # ---------------- settings ----------------
@@ -55,7 +55,11 @@ vectorstore = QdrantVectorStore(
 retriever = vectorstore.as_retriever(search_kwargs={"k": RETRIEVE_K})
 
 # ---------------- reranker ----------------
-reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
+reranker = NVIDIARerank(
+    model="nvidia/nemotron-3.5-rerank-8b",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    top_n=RERANK_TOP_N,
+    )
 
 from qdrant_client.models import PayloadSchemaType
 
